@@ -11,10 +11,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Descargar MPV
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-x86_64-w64-mingw32-full.zip" -OutFile mpv.zip
+          Expand-Archive mpv.zip -DestinationPath mpv-tmp
+          $exe = Get-ChildItem mpv-tmp -Recurse -Filter mpv.exe | Select-Object -First 1
+          if (-not $exe) { throw "No se encontro mpv.exe" }
+          New-Item -ItemType Directory mpv | Out-Null
+          Copy-Item "$($exe.DirectoryName)\*" mpv -Recurse
       - run: npm install
       - run: npm run dist
       - uses: actions/upload-artifact@v4
         with:
           name: ULTRA4K-Windows
           path: dist/*.exe
-          
