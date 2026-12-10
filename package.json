@@ -1,0 +1,17 @@
+{
+  "name": "ultra-4k-pc",
+  "productName": "ULTRA4K",
+  "version": "1.0.0",
+  "main": "main.js",
+  "author": "GLYSTV",
+  "description": "ULTRA4K para Windows",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win --publish never" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.ultra4k.pc",
+    "files": ["main.js", "index.html", "icon.png"],
+    "win": { "target": ["portable", "nsis"], "icon": "icon.png" },
+    "portable": { "artifactName": "ULTRA4K-portable.exe" },
+    "nsis": { "artifactName": "ULTRA4K-instalador.exe" }
+  }
+}
